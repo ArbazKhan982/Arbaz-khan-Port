@@ -1350,6 +1350,160 @@
             this.reset();
         });
     </script>
+
+    
+<!-- AI Assistant Widget -->
+<style>
+    #ai-chat-button {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #6C63FF, #0ef);
+        color: #1f242d;
+        font-size: 28px;
+        cursor: pointer;
+        z-index: 9999;
+        box-shadow: 0 4px 20px rgba(0, 238, 255, 0.3);
+    }
+
+    #ai-chat-window {
+        display: none;
+        position: fixed;
+        right: 25px;
+        bottom: 100px;
+        width: 350px;
+        height: 480px;
+        max-height: calc(100vh - 130px);
+        background: #1f242d;
+        border: 1px solid #0ef;
+        border-radius: 16px;
+        z-index: 9999;
+        overflow: hidden;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.4);
+        flex-direction: column;
+    }
+
+    #ai-chat-header {
+        background: linear-gradient(45deg, #6C63FF, #0ef);
+        color: #1f242d;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    #ai-chat-close {
+        background: transparent;
+        color: #1f242d;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    #ai-chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ai-chat-message {
+        padding: 10px 13px;
+        border-radius: 12px;
+        max-width: 85%;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .ai-chat-bot {
+        background: #323946;
+        color: white;
+        align-self: flex-start;
+    }
+
+    .ai-chat-user {
+        background: #0ef;
+        color: #1f242d;
+        align-self: flex-end;
+    }
+
+    #ai-chat-form {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid #323946;
+    }
+
+    #ai-chat-input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+        border-radius: 8px;
+        background: #323946;
+        color: white;
+        font-size: 13px;
+        border: 1px solid #555;
+    }
+
+    #ai-chat-send {
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: #0ef;
+        color: #1f242d;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    @media (max-width: 450px) {
+        #ai-chat-window {
+            right: 10px;
+            bottom: 85px;
+            width: calc(100% - 20px);
+        }
+
+        #ai-chat-button {
+            right: 15px;
+            bottom: 15px;
+        }
+    }
+</style>
+
+<div id="ai-chat-window">
+    <div id="ai-chat-header">
+        <span>Arbaz AI Assistant</span>
+        <button id="ai-chat-close" type="button" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div id="ai-chat-messages">
+        <div class="ai-chat-message ai-chat-bot">
+            Hello! I'm Arbaz's AI assistant. Ask me about his skills, experience, projects, and certifications.
+        </div>
+    </div>
+
+    <form id="ai-chat-form">
+        <input
+            type="text"
+            id="ai-chat-input"
+            placeholder="Ask me anything..."
+            autocomplete="off"
+            required
+        >
+        <button type="submit" id="ai-chat-send">Send</button>
+    </form>
+</div>
+
+<button id="ai-chat-button" type="button" aria-label="Open AI Assistant">
+    <i class="fas fa-comments"></i>
+</button>
+<!-- End AI Assistant Widget -->
+
 </body>
 
 </html>
