@@ -7,10 +7,14 @@ const chatForm = document.getElementById("ai-chat-form");
 const chatInput = document.getElementById("ai-chat-input");
 const chatMessages = document.getElementById("ai-chat-messages");
 
+// Your existing ASP.NET Core API
+const API_URL = "http://localhost:5271/api/chat";
+
 // Open chat window
 chatButton.addEventListener("click", function () {
     chatWindow.style.display = "flex";
     chatButton.style.display = "none";
+    chatInput.focus();
 });
 
 // Close chat window
@@ -19,7 +23,7 @@ closeButton.addEventListener("click", function () {
     chatButton.style.display = "block";
 });
 
-// Display a message in the chat window
+// Display messages
 function addChatMessage(message, sender) {
     const messageElement = document.createElement("div");
 
@@ -39,7 +43,7 @@ function addChatMessage(message, sender) {
     return messageElement;
 }
 
-// Handle message submission
+// Send message to your existing AI backend
 chatForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -50,7 +54,41 @@ chatForm.addEventListener("submit", async function (event) {
     addChatMessage(message, "user");
 
     chatInput.value = "";
+    chatInput.disabled = true;
 
-    addChatMessage("Your message has been received. Backend connection will be added in the next step.", "bot");
+    const sendButton = document.getElementById("ai-chat-send");
+    sendButton.disabled = true;
+
+    const loadingMessage = addChatMessage("Thinking...", "bot");
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("API request failed: " + response.status);
+        }
+
+        const data = await response.json();
+
+        loadingMessage.textContent = data.reply || "I couldn't generate a response.";
+
+    } catch (error) {
+        console.error("Chatbot error:", error);
+
+        loadingMessage.textContent =
+            "Sorry, I couldn't connect to the AI assistant. Please try again.";
+
+    } finally {
+        chatInput.disabled = false;
+        sendButton.disabled = false;
+        chatInput.focus();
+    }
 });
-
