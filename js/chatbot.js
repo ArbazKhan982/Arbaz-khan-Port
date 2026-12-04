@@ -8,7 +8,7 @@ const chatInput = document.getElementById("ai-chat-input");
 const chatMessages = document.getElementById("ai-chat-messages");
 
 // Your existing ASP.NET Core API
-const API_URL = "http://localhost:5271/api/chat";
+const API_URL = "https://node-deer-hansen-caught.trycloudflare.com/api/chat";
 
 // Open chat window
 chatButton.addEventListener("click", function () {
